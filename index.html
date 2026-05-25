@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter</title>
+</head>
+
+<body>
+    <h1>
+        Word Counter
+    </h1>
+    <input id='inp' type="para" placeholder="Enter Your Text Here..."/>
+    <button id="submit">Submit</button>
+    <ul id="result"></ul>
+
+    <script>
+        let b=document.getElementById('submit');
+        b.addEventListener('click',()=>display());
+        
+        function display(){
+            const inpu=document.getElementById('inp');
+            if(!inpu){
+                alert("Input Empty");
+                return;
+            }
+            const inpp=JSON.stringify(inpu.textContent);
+            let nw=0;
+            let nc=0;
+            let ns=0;
+            for(i=0;i<inpp.length;i++){
+                if(inpp[i]===' ') nw++;
+                if(inpp[i]===".") ns++; 
+            }
+            nc=inpp.length-nw-ns;
+            
+            const tw=document.createElement('li');
+            tw.textContent=JSON.stringify(nw);
+            const tc=document.createElement('li');
+            tc.textContent=JSON.stringify(nc);
+            const ts=document.createElement('li');
+            ts.textContent=JSON.stringify(ns);
+
+            const res=document.getElementById('result');
+            res.appendChild(tw);
+            res.appendChild(tc);
+            res.appendChild(ts);
+        }
+
+    </script>
+    
+    
+</body>
+</html>
